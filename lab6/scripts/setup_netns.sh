@@ -42,9 +42,6 @@ sudo ip netns exec ns_server ip addr add 100.64.0.2/10 dev veth-server
 sudo ip netns exec ns_server ip route add default via 100.64.0.1
 
 # Make sure TUN device exists in ns_gateway (if nat64 program isn't running, we need a dummy route)
-sudo ip netns exec ns_gateway ip tuntap add dev nat64 mode tun 2>/dev/null || true
-sudo ip netns exec ns_gateway ip link set nat64 up
-sudo ip netns exec ns_gateway ip -6 route add 64:ff9b::/96 dev nat64 2>/dev/null || true
-sudo ip netns exec ns_gateway ip route add 100.64.0.0/10 dev nat64 2>/dev/null || true
 
+sudo ip netns exec ns_gateway ip -6 route add blackhole 64:ff9b::/96 2>/dev/null || true
 echo "[+] Network environments ready."
